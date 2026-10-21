@@ -8,7 +8,7 @@ oceans or waves that curve over themselves; basically everything that makes it r
 What real seas do and how they are drawn is in [Research](Research). This page says what is made, how, what is
 still wrong with it, and what comes next. It is kept true as the work goes.
 
-## Where it stands (0.1.0, 2026-10-11, 14:55: not released; a sheet of ten pictures sent to the user at 13:17, and four of the half-under view with a film at 14:45)
+## Where it stands (0.3.0, 2026-10-20; the table was first made for 0.1.0 on 2026-10-11, 14:55)
 
 **It is a first sea, not a finished one.** From a boat's deck in a fresh wind it reads as a sea at a glance: waves of
 every length from the swell to ripples, white horses that come with the wind and leave foam behind them. It does not
@@ -17,15 +17,15 @@ yet stand beside a photograph: see "What is wrong" below.
 | Stage | What | State |
 |---|---|---|
 | 1 | The surface: waves from the spectrum measured at sea | made |
-| 2 | The light on it | made: the real sky mirrored (clouds, land), the sun's path in points of light |
-| 3 | White water: foam that is remembered | remade (12:40): breakers that begin, run with their crest and stop, each leaving a patch that fades in three stages; rows down the wind in a gale; in the measured amounts. Spray off the crests is plain puffs still |
-| 4 | Weather: the wind raises the sea | made as far as wind and shade; rain, gusts, fetch not |
-| 5 | The shore: shoaling, breakers that curl over, swash | first cut: surf along the lines of equal time to shore, curling over as it breaks, running up the sand; no spray from it, no wet sand |
-| 6 | What floats: craft lifted by the waves, wakes, splashes | craft ride the waves (a test rocket follows four fifths of the water's rise and fall); first cut (15:35) of the mark they leave: foam where a hull churns the water, which lies and fades as all foam does (so a wake behind what moves), and at a splashdown a wider patch and spray thrown up. No waves made by a hull yet |
+| 2 | The light on it | made: the real sky mirrored (clouds, land), the sun's path in points of light; since 0.3.0 the clouds' shadows point by point (with Natural Weather), the Mun's path by night (with Natural Light) and the sun's light gathered on a shallow bottom seen from the air |
+| 3 | White water: foam that is remembered | remade (12:40): breakers that begin, run with their crest and stop, each leaving a patch that fades in three stages; rows down the wind in a gale; in the measured amounts. Spray off the crests is plain puffs still. Since 0.3.0 breakers in light winds too and the fading white shown (between Monahan's and Callaghan's measurements), fresh foam torn at its edge, ageing foam in bands down the wind |
+| 4 | Weather: the wind raises the sea | made: wind and shade; rain and gusts in drifting patches (0.2.0; the gusts without blocks from afar since 0.3.0); slicks in light winds (0.3.0). Fetch not |
+| 5 | The shore: shoaling, breakers that curl over, swash | first cut: surf along the lines of equal time to shore, curling over as it breaks, running up the sand; no spray from it, no wet sand. Since 0.3.0 the water's depth far off from the seabed's maps |
+| 6 | What floats: craft lifted by the waves, wakes, splashes | craft ride the waves (a test rocket follows four fifths of the water's rise and fall); the foam where a hull churns the water, which lies and fades (so a white wake behind what moves), and at a splashdown a wider patch and spray thrown up; since 2026-10-18 the waves a hull makes (the Kelvin wake, worked out, not drawn) and spray off a fast hull's sides: see "The wake" below |
 | 7 | Under water | made (14:55): the lens in the water. Half under and half over as a real camera has it, the edge exactly where the drawn sea cuts the glass; water between the glass and things, its light dimmer and bluer with depth; the sun's light gathered by the waves on things and as shafts; the surface from below (window of sky, sun, mirror). The seabed itself is dark (the game's own colour for it) |
 | 8 | What grows: seaweed | first cut: beds of grass on the shallow bottom, plants near the camera, dark patches from afar |
-| 9 | Other worlds' seas (Laythe, Eve) | drawn with Kerbin's water; their own not begun |
-| 10 | Cost, and Windows | half a processor core and little of the graphics card on the Mac; on Windows (Direct3D 11) its four shaders are built and the sea was seen on 2026-10-11: see "On Windows" below |
+| 9 | Other worlds' seas (Laythe, Eve) | waves by each world's gravity (from the first); since 2026-10-18 each world's own liquid colour (Eve's purple), the wind taking hold of the water by the world's air, and seaweed only on Kerbin |
+| 10 | Cost, and Windows | half a processor core on its own threads and little of the graphics card on the Mac; since 0.3.0 drawn only where a camera can see it, 0.67 ms a frame of the game's thread at the pad ([the long description](The-long-description)); on Windows (Direct3D 11) its four shaders are built and the sea was seen on 2026-10-11 (see "On Windows" below), and as it stood on 2026-10-18 again; what came after not yet |
 
 ## How it is made
 
@@ -81,6 +81,29 @@ what an eye can tell apart, and with the true count the path was a dull sheen wh
 is the physical one (in the game's numbers a white thing in the sun is 1: the facets' mirror of the sun is pi times
 their share): about as bright as the sky with the sun high, far over white towards a low sun.
 
+**Gusts and calm** (0.2.0; remade on 2026-10-19). The wind's roughening of the water comes and goes in drifting patches, as
+at sea. It was value noise: from 20 km its 290 m grid showed as blocks, near the camera its squares of 64 m and more showed in
+the roughness from 1-2 km up, and a narrow ramp from calm to rough laid the glint as a thin bright line round every patch
+(the "stained glass" from 20 and 50 km). Both patterns are gradient noise now: far off each size's lattice turned, the finest
+fading out where a pixel is 30-90 m wide, calm going over to rough by a wider ramp; near, one hash per corner at a random
+angle, with the same mean, spread, share of calm and mean roughness as before; and the near pattern is not worked out where
+it counts for nothing (from 20 km). Seen in the game from 50 and 20 km straight down: the glint in soft patches, no blocks or
+outlines; from 1.5 km over the open sea, no squares. In the lab it costs the same within 0.1 ms, but at 1.5 km looking down
+at 40 degrees (2.05 against 1.88 ms).
+
+**Slicks** (2026-10-17). In a light wind (from 0.7 m/s, most at 2 to 5, gone by 8) the sea's own film (oils from its plankton
+and the like) is swept by the rolls the wind turns in the water's top layer into the lines where they meet: rows down the
+wind 15 to 40 m apart, wandering along their length, crowding and spreading, each of its own strength, broken into lengths of
+some hundreds of metres, where the ripples and the short waves are damped by three quarters. Seen in the sun's glitter and
+towards a bright sky as dark meandering lines, not away from the sun, as at sea; too far off for a row to be seen, none.
+(Drawn first where a blotchy pattern passes its middle: a few loops with round ends; then as a plain wave across the wind:
+ruled lines.)
+
+**Only what a camera can see** (2026-10-18): each ring is cut into 8 x 8 tiles and set once a frame to the run that either
+flight camera can see ([the long description](The-long-description), "What it costs the graphics card"); a ring kept from
+a camera that does not reach it is told not to draw, its renderer left on (switched off and on round each camera, it made
+the far sea flicker on a climb: the long description, "Steady on a climb").
+
 ### The shore (`Seabed.cs`)
 
 Four maps of how high the ground stands against the sea's level (2 m to 128 m between points, 256 m to 16 km across),
@@ -115,6 +138,27 @@ lump with foam painted on it, not tumbling water, and nothing sprays from it. Lo
 The game's own coasts shelve very steeply (east of the space centre the water is 5 m deep 15 to 100 m from the edge), so
 its surf is a shore break a few metres wide, not lines of rollers; where a mod or another planet has a gently shelving
 beach there will be more of it.
+
+**The depth far off, from the maps** (2026-10-19). Far from the camera the game draws the ground in coarse triangles, flat
+between their corners, and the sea read its depth from them (from the picture of distances): a triangle running from land
+out to deep water showed false shallows inside straight edges, changing as the triangles changed (the owner: "the ocean
+glitches a lot with land where it interacts"). Within the maps' 16 km square and from 0.8-2.5 km out, the depth now comes
+from the maps (the game's own heights) at the surface's point, slanted along the line of sight; nearer, from the depth
+picture as before, and where the maps have not been asked yet, as before. In the sea lab, against the exact ground: 1.74 to
+0.85 of 255 off on coarse ground, the open sea and unfilled maps unchanged. The space centre's coasts are steep (deep water
+within about 1.5 km of the island runway too, and Kerbin has no broad shallow shelf), so in the game there the false
+shallows were never more than a dot or two wide.
+
+**After a long jump** (2026-10-20). The sea keeps the point under the camera on two axes of its own and starts them afresh at
+the camera when it jumps more than about 27 km in a frame (a held view far off, a craft switched to). The seabed's and the
+white water's maps, numbered on those axes, began afresh only on another world or once the camera had gone 128 points from
+where a map was laid, so after a jump they went on drawing the space centre's coast round the new place: from 8 to 50 km
+straight down over open sea 30 km east, a pale slab of shallows and surf cut off straight where the coarsest map's reach
+ends. Now both forget their maps at such a jump and lay them anew, deep water meanwhile. Seen in the game from 8, 20 and 50 km
+before and after: the slab with its straight edges; then open sea with the sun's glint in soft patches.
+
+**Spread over frames** (2026-10-18): the asking, the smoothing and the sweep ([the long description](The-long-description),
+"What it costs the processor").
 
 ### The white water (`Foam.cs`, `tools/shaderpack/oceanfoam.glsl`): remade on 2026-10-11, 12:40
 
@@ -164,6 +208,17 @@ Measured in the game (`Say`, while the camera is held over the sea) against phot
 | 15 m/s | 0.4 to 0.6 % | 2.2 to 3.3 % | 2.4 %, 3.9 %; breaking at a moment 0.17 % (Monahan and Woolf) |
 | 22 m/s | 1.2 to 2 % | 8 to 12 % | 6.6 %, 14.6 % |
 
+**Measured again on 2026-10-17**, straight down from 500 m at three places, a minute in: white on 0.51, 1.17, 1.52 and 3.47 %
+of the sea at 8, 12, 16 and 20 m/s, against Monahan's 0.46, 1.84, 4.90 and 10.5. Two faults. No breaker began anywhere under
+15 m/s: the level a crest must be squeezed past was found from 16,384 places, and the twentieth of the breaking part that
+begins was under half a place (`Waves.BreakLevel` carries it on from the count's tail now). And the fading white, which the
+maps hold as photographs measure it (any white: 0.9, 2.1, 4.9, 10.9 %), was drawn as a lace hardly seen (it is shown by its
+whiteness to the power 0.7 now). Now 0.65, 1.89, 2.48 and 6.49 %: between Monahan's and Callaghan's (2008) measurements.
+A gale's large patch from the air was one even speckle over tens of metres: ageing foam (whiteness under 0.65) now gathers
+into bands down the wind, about 7 m apart and five times as long, with finer strings and thin, open water between, as the
+wind's rolls and the water's own cells gather old foam; too far off to be seen, as before. Fresh foam torn at its edge: below
+("The wake ...", 2026-10-18).
+
 ### Spray, streaks and the air (`Spray.cs`, and in the sea's shader)
 
 - **Spray**: every frame some hundreds of places on the water near the camera are looked at, at random; wherever the
@@ -171,6 +226,12 @@ Measured in the game (`Say`, while the camera is held over the sea) against phot
   down the wind and drawn out along the way each moves (the game's own smoke shader, lit as the foam is). None below
   9 m/s, all of it from 18. (Natural Light, which tints the game's smoke by the light of the hour, took these puffs for
   smoke and made them orange in the afternoon: it now leaves a material named "Natural Ocean..." alone.)
+- **A big splash** (0.2.0; looked at against footage of real ones on 2026-10-17): the test rocket dropped from 2 km into the
+  sea (347 MJ at 122 m/s) made a cavity of 9.7 m, a crown of 15 m and a jet of 25 m, near the rocket's own length, as
+  footage of large things striking water has it; but the crown was a spatter of separate white specks, where a real crown
+  is a wall of water low down tearing into spray higher up. Now torn pieces of the sheet go with the drops (a third kind
+  of particle, "sheets"), soft and seen through, thickest low, in the crown and the jet; and a fast blow throws a plume of
+  spray over the crown at up to 0.22 of its speed (none from a slow one).
 - **Streaks of foam down the wind** are no longer drawn as a pattern (two tries: a ploughed field, then lines like ropes
   to the horizon): they are what the foam does when the wind's rolls gather it (see the white water above).
 - **The air between** the eye and the far sea pales it as the land is paled, by how much air the line of sight meets
@@ -217,6 +278,72 @@ None of the game's physics settings is changed, and with the mod's "Craft ride t
 has it. With it on the rocket follows 78 % of the water's rise and fall, in step (0.9), and the game still lets it be saved
 and recovered while it bobs. Not yet: the surf's lift near a beach, wakes, splashes, kerbals tried swimming, big craft
 timed (each part costs a few millionths of a second a step).
+
+### The wake (`Wakes.cs`), spray off a fast hull (`Spray.cs`), light on the bottom, other worlds: 2026-10-18
+
+**The wake.** Until then what floated churned the water white behind it and made no waves (the README's "what floats
+leaves no wake"). A hull pushes the water aside and down where it floats, and as it moves that push moves over the water;
+deep water answers each push with waves that run each at its own speed, and the ones a steadily moving push keeps feeding
+are those whose crests keep pace with it: the transverse waves across the track, 2 pi U squared over g long, and the
+divergent waves slanting out from the bow, all inside Kelvin's wedge of 19.5 degrees either side of the track (Kelvin 1887;
+narrower for a long fast hull, as Rabaud and Moisy measured from aerial photographs, 2013). Nothing of that is drawn as a
+shape. A patch of water rides with the craft being flown while it is in the water, 128 by 128 points, sixteen transverse
+waves across with eight points to each (between twenty and thirty-two hull lengths: 310 m for a 12 m hull at 5.5 m/s). It
+holds the water's height and the potential of its surface's velocity; each step the hull's pressure is laid on it (its wet
+parts' waterline as an ellipse, as deep as their buoyancy says they displace, about as deep all along and coming up
+smoothly at the rim), every wave in it is turned on by exactly its own swing over the step (deep water's omega squared =
+g k, or g k tanh kh over the bottom at the hull), the whole is moved with the hull by a turn of each wave's phase, which
+smears nothing, and what runs out at the edge is taken up there. A forward transform and an inverse one of the sea's own
+Fourier code a step, on another thread, twenty steps a second of the game's time: some 15 ms a step on this Mac. The sea's
+shader adds the patch's height and slope where it lies, as it adds a blow's dent. A first patch finds the hull already
+floating in the hollow it makes (laid there at once, it would send out a ring as if it had dropped in); a hull that lifts
+off leaves the patch where it was, its waves running on, gone after forty seconds; one that speeds up or slows down has the
+patch laid again larger or smaller with its water kept.
+
+Looked at with a hull that is not there (`Wakes.Try`, development build: 12 by 3.5 m, 0.9 m deep) over a calm sea off the
+space centre: at 5.5 m/s (Froude 0.51) the curved transverse waves inside the V of the divergent ones, catching the sun,
+as a boat's wake is from a bridge; going round a circle, the wake curves after it. Two things were wrong at first and are
+mended: the patch was 36 hull lengths across whatever the speed (3.4 m points) and short waves were let go too hard, so the
+wake's waves were gone a few seconds behind the hull (0.5 m of water moved, nothing to see); and the hull's pressure was
+peaked in its middle, a hollow three metres deep under a hull drawing 0.9. At 14 m/s (Froude 1.3) the narrow wedge is
+there but faint, as a light hull's short waves are: a fast hull is seen by its spray.
+
+**Spray off a fast hull.** What is seen of a fast hull, a seaplane's floats taking off or a boat at speed, is its spray:
+where the water meets the hull's forward part it is thrown up and out along the sides in a thin sheet (the whisker spray
+and the spray blister of planing hulls), which tears into strands of drops and falls back in a wing to either side and
+behind, with mist trailing off it. Each wet part going through the water faster than 3.5 m/s throws water out and up from
+its sides (out at a fifth to nearly half its speed through the water, up at a twelfth to a quarter of it but never faster
+than 3 to 8 m/s, carried on with it at a tenth to a quarter), as much as its speed past 3.5 m/s times the smaller of that
+and 8.5 m/s, its width and how deep it sits (a hull planing on its belly throws a thin sheet), with a little mist; most of
+it torn sheet, and the more so the faster (six tenths at 10 m/s, nearly nine at 40), the rest drops. (First made as the
+square of the speed, with drops thrown up at half the speed: seen on an Aeris 4A pushed along the sea on its fuselage, at
+53 m/s the view filled with streaks of drops up into the sky. Spray at speed is fine and flat: whisker spray, mist.)
+
+**Light on the bottom.** Under clear shallow water in the sun the waves gather the light on the sand into a net of bright
+lines that dance (each crest a lens: light going down through sloping water is bent towards the uphill side, so under a
+crest it closes in and at some depth meets). The lens's own pass already reckoned that for things under water seen from
+under it; now the sea's shader does the same for the bottom seen through the water from the air, by the waves of the
+three patches whose light meets at such depths, read where the light that reaches the bottom entered the water (towards
+the sun, bent down by the water's 1.333): sharpest a metre or two down, spread out and lost by ten or so, none where the
+sun is off the water. Looked at over the shallows east of the space centre at midday from 12 m: a soft net of light over
+the green water (`dist/progress/` pictures; test 60 leaves it out).
+
+**Other worlds' seas.** The waves were always each world's own (its gravity: Laythe's longer and slower, Eve's shorter);
+the water was Kerbin's everywhere. Now: the liquid's colour from the colour the game gives it to be seen through near by,
+which is Kerbin's blue on Kerbin and Laythe and a purple-grey on Eve (planet packs set their own): its hue at Kerbin's
+sea's brightness, softened; the wind's hold on the water by the world's air (the ripples' roughness by the wind times the
+root of the air's density against Kerbin's, so Eve's air, five times Kerbin's, roughens the water as a wind twice as
+strong would here, and Laythe's, 0.62, a little less; the wind sea rises that much faster or slower); and seaweed only on
+the home world, where there is life. Looked at on Eve's Explodium Sea and Laythe's.
+
+**Fresh foam torn at its edge** (that evening). Fresh froth is not a sheet with a clean edge, "a floe of snow" from a mast
+(item 1 below): photographs of new whitecaps show it torn at its edge into tongues and fingers a metre or two long, with
+holes, as the breaker throws it and the water under it boils, while old foam lies smoother and thins to lace. So where a
+patch of the foam map is fresh (its wide read, a few metres round, between 0.35 and 0.75 of full), the map is read pulled
+about by a finer pattern of about a metre (the lace's texture at 1.7 times its scale) as well as by the coarse one, by up
+to three of its points; old sheets are left as they were. Seen in a 20 m/s wind with 2 m of swell from a mast's height:
+the newest patches broken into ragged pieces and streaks, the old sheets smooth (test 61 in the development build leaves
+it out, to compare). The Direct3D shader to be built on the PC.
 
 ### The other seas (`Sea.cs`, `OtherSeas`)
 
@@ -322,22 +449,24 @@ instead, worked back from how far off the picture has the bottom: the dark of th
 water. What still goes by the maps: how the waves die out towards the shore, the surf and its foam, the plants' own
 places and what floats. Near the craft the two agree. To be made: the maps taken from the terrain as drawn (its meshes
 drawn from above into a picture of heights), with the time to the shore worked out from that on the graphics card.
+(Further off it is the other way round: there the ground as drawn is the coarse one, and since 2026-10-19 the water's depth
+beyond 0.8-2.5 km is taken from the maps: see the shore, above.)
 
-## What is wrong (2026-10-11, 12:40)
+## What is wrong (2026-10-11, 12:40; what has been made since is said in each)
 
 1. **From a boat's deck a blowing sea still looks tame.** The white is there in the measured amounts and from the air
    it now looks like the sea (bright fronts, fading streaky patches, rows in a gale); but from five metres up a patch
    lying on the water is a sliver, and what a sailor sees is the breaking crests standing up, which ours do not: the
    front is white laid on a smooth wave, with no roller, and the waves themselves are long and gentle (a fully grown
-   sea: see 7). Fresh patches are too clean (a floe of snow with a sharp outline, from 30 m up). The spray is plain
-   puffs, and nothing is thrown where a front runs. At 15 m/s the rows hardly show; whether a storm (30 m/s) holds
-   together has not been looked at.
+   sea: see 7). Fresh patches are too clean (a floe of snow with a sharp outline, from 30 m up; since 2026-10-18 torn at
+   their edge). The spray is plain puffs, and nothing is thrown where a front runs. At 15 m/s the rows hardly show; whether
+   a storm (30 m/s) holds together has not been looked at (it was that afternoon: below).
 2. **From the air the sea does not mirror the clouds** (only a plain sky): the mirrored rays leave last frame's picture.
 3. **The surf is a first cut**: waves come in along the shore, curl over and break white, and a sheet runs up the sand;
    but a breaking wave is a smooth lump with foam painted on it, nothing sprays where it falls, crests are short, and the
    sand is not wet where the sheet has been.
-4. **The water is one blue.** No colour from depth or from what is in it, no dark wind lanes and smooth slicks, no cat's
-   paws under gusts.
+4. **The water is one blue.** No colour from depth or from what is in it, no cat's paws under gusts. (Gusts in drifting
+   patches since 0.2.0, and smooth slicks in rows down the wind in light winds since 2026-10-17.)
 5. **What floats leaves only foam on the water** (first cut, 15:35: `Floating.cs` lays a mark into the foam's maps for
    every part at the waterline, by how fast it and the water pass each other; `Spray.Splash` throws spray up at a
    splashdown). Seen: a white patch where a dropped rocket went in, fading in some seconds, and a veil of spray over
@@ -345,12 +474,16 @@ drawn from above into a picture of heights), with the time to the shore worked o
    and no bubbles stay under the water where a thing went in; a hull under way makes no waves of its own (no bow
    wave, no V behind it); a wake has not been looked at at all (the test craft's engine would not light afloat); when
    a floating craft was snatched up for the test a faint lattice of dots stood in the air where it had lain (not
-   found what drew it). Kerbals swimming in waves untried.
+   found what drew it). Kerbals swimming in waves untried. (Since 2026-10-18 the craft being flown makes its own waves,
+   the Kelvin wake, and throws spray off its sides at speed: "The wake" above. A splash still sends out no ring.)
 6. Under water (made at 14:55, see "The lens in the water" for its own faults): the seabed is dark, no drops on the
-   glass, shafts faint in a quiet sea. The sea seen from ABOVE still shows no gathered light on a shallow bottom.
+   glass, shafts faint in a quiet sea. (The sea seen from above shows the light gathered on a shallow bottom since
+   2026-10-18.)
 7. A fully grown sea is assumed everywhere (400 km of fetch): a sheltered bay is as rough as the open ocean.
-8. Windows: tried on 2026-10-11 (see "On Windows" below). Not there: other worlds' seas, Scatterer beside it, what it
-   costs against a game without it.
+8. Windows: tried on 2026-10-11 (see "On Windows" below), and as it stood on 2026-10-18 again (the shore, the surf, a
+   breeze, a storm, under water: [the long description](The-long-description)). Not there: other worlds' seas,
+   Scatterer beside it, what it costs against a game without it, and what came after 2026-10-18 (the wake, the light on
+   the bottom, torn foam, the depth far off from the maps, the roughness from high up).
 9. Other mods that draw on the water (Scatterer's own ocean set to show, Parallax's, EVE's) are untried.
 
 ### Looked at on 2026-10-11, 16:00 to 16:30: a storm, the foam's sameness, the surf's teeth
@@ -382,6 +515,13 @@ water texture looks repetitive when there are big patches of them. It's the same
 * **A far crest was bright blue-green** against the horizon when the camera stood in a trough (my doing, that
   afternoon: the underside had begun to mirror the water's light, and with the lens's pass off "seen from below" still
   went by whether the eye was lower than the place). Which side is seen now goes by the mesh itself, always.
+* **The curl's teeth** (2026-10-17; the owner: "they curl well, but they have a lot of jagged edges from the meshing"). Two
+  causes: the mesh's points gathered to a curl landed at different places across it in every row, so every row drew the
+  curl through other points (now each lands on one of a set of lines along the crest, the ring's own spacing, with a second
+  step for points that missed their line by more than a sixth); and "how sure it is a crest" was read where each point
+  stood, not at the crest's line like the rest, so the points across one breaker had different breakers and the sheet tore
+  into flaps (now read at the line). Seen from above and at eye level: smooth rolled lips, no teeth or flaps; 45.0 against
+  45.3 frames a second in a 26 m/s sea, within the noise.
 
 ## Next, in order
 
@@ -390,8 +530,9 @@ water texture looks repetitive when there are big patches of them. It's the same
 2. Foam with body: lit and shaded as froth, crescent fronts, streaks down the wind in strong winds; then spray and mist
    (spindrift from crests in a gale, splashes where crests meet), on the explosions mod's smoke where that is installed.
 3. The whole sky with its clouds for the sea to mirror from above (with the weather mod).
-4. Wakes and splashes; kerbals in the waves.
-5. Under water; seaweed; other worlds; fetch from the lie of the land.
+4. Wakes and splashes; kerbals in the waves. (The big splash in 0.2.0 and the wake in 0.3.0 are made; a splash's ring of
+   waves and kerbals in the waves not yet.)
+5. Under water; seaweed; other worlds; fetch from the lie of the land. (Other worlds' colour and air made in 0.3.0.)
 6. Windows, with the user's PC (`tools/unityshaders/windows.py`): done on 2026-10-11, see below.
 
 ## On Windows (2026-10-11, the Windows PC)
