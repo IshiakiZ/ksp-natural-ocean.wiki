@@ -85,11 +85,29 @@ beside it.
 
 ## Its settings
 
-In the Keystone window, on the page Natural Ocean:
+In the Keystone window, on the page Natural Ocean. With Keystone 0.11.0 the page has a Simple view (the settings most worth
+knowing) and an Advanced one (every setting): the fine details marked *Advanced* are in the Advanced view only, and with an
+older Keystone on the page with the rest. Each as installed is the sea as it was before them.
 
 * **Natural Ocean**: off, the sea as the game (or another mod) draws it.
 * **How rough**: the wind the sea is given, against the wind the weather has (0 a flat calm; 2 twice the wind).
+* *Advanced:* **How much of it breaks white** (1): how much of the sea is white with breaking water at a moment, against
+  what the wind makes it (1 as measured at sea), 0 to 3.
+* *Advanced:* **How fast the foam clears in a gale** (1): how fast the last thin foam goes in a whole gale, against light
+  airs, 0.25 to 3. Less leaves more of a storm's sea pale: at 0.25, half to three quarters of it, where real seas have
+  about a tenth white at most (as at 1).
+* *Advanced:* **Foam drawn into rows** (1): how strongly the wind's rolls gather the foam into rows down a strong wind, 0
+  (none) to 2.
+* *Advanced:* **How far breaking crests go over** (1): how far a breaking crest curls over, 0 (not at all) to 1.5.
+* *Advanced:* **How big a breaking crest's lip is** (0.33): against how high that size of wave runs (the mean of its
+  highest third), 0.1 to 0.66.
+* *Advanced:* **How much spray** (1): spray blown off the crests in a wind and thrown off a hull going fast, 0 to 3. At 0
+  there are no splashes where things strike the water either.
 * **How clear the water is**: how far down the bottom can be seen.
+* *Advanced:* **Sunlight under the water** (1): with the camera under water, how much of the sun's light gathered by the
+  waves shows (the lines of light on what is under water, and the shafts), 0 (none) to 2.
+* *Advanced:* **How far the water climbs the camera's glass** (2.2 mm): with the camera half in the water, the dark thread
+  along its edge on the glass, 0.5 to 8 mm.
 * **Craft ride the waves**: what floats is lifted and dropped by the waves that are drawn.
 * **Seaweed**: grass and weed on the bottom where the water is one to eleven metres deep (on Kerbin). Keystone's "Set for
   speed" (Keystone 0.9.0) puts it off.
